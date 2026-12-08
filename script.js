@@ -84,3 +84,32 @@ if (qrGallery) {
   }, {passive:true});
   update();
 }
+
+const qrDialog = document.querySelector('.qr-dialog');
+if (qrDialog) {
+  const preview = qrDialog.querySelector('.qr-dialog-image');
+  let trigger = null;
+  let previousOverflow = '';
+  document.querySelectorAll('.practice-qr-card').forEach(card => {
+    card.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      trigger = card;
+      preview.src = card.href;
+      preview.alt = card.querySelector('img').alt;
+      previousOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      qrDialog.showModal();
+    });
+  });
+  qrDialog.querySelector('.qr-dialog-close').addEventListener('click', () => qrDialog.close());
+  qrDialog.addEventListener('click', event => {
+    const bounds = qrDialog.getBoundingClientRect();
+    if (event.target === qrDialog && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) qrDialog.close();
+  });
+  qrDialog.addEventListener('close', () => {
+    document.body.style.overflow = previousOverflow;
+    preview.removeAttribute('src');
+    trigger?.focus({preventScroll:true});
+  });
+}

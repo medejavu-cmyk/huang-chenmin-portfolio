@@ -200,3 +200,5 @@ h1, h2, h3, p { margin-top: 0; }
 .practice-qr-card img{display:block;width:100%;height:205px;object-fit:contain}.practice-qr-card span{font-size:1rem}
 .qr-pagination{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:12px}.qr-pagination button{font:inherit;padding:8px 16px;border:1px solid #ccc;border-radius:24px;background:transparent;cursor:pointer}.qr-pagination button:disabled{opacity:.35;cursor:default}
 @media(prefers-reduced-motion:reduce){.practice-qr-card{transition:none}}
+
+.qr-dialog{position:fixed;inset:0;width:min(900px,94vw);max-width:94vw;height:90dvh;max-height:90dvh;margin:auto;padding:64px 20px 20px;border:0;border-radius:16px;background:#171717;overflow:auto;box-sizing:border-box}.qr-dialog::backdrop{background:rgba(0,0,0,.78)}.qr-dialog-image{display:block;width:100%;height:100%;object-fit:contain;margin:auto}.qr-dialog-close{position:absolute;right:16px;top:12px;min-height:40px;padding:8px 18px;border:1px solid #777;border-radius:24px;background:#fff;color:#111;font:inherit;cursor:pointer;z-index:2}.qr-dialog-close:focus-visible{outline:3px solid #61baff;outline-offset:3px}
