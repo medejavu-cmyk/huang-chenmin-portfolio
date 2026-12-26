@@ -1,38 +1,56 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="人脸与情绪识别项目详情。"><meta name="theme-color" content="#f4f4f1">
-  <title>人脸与情绪识别 · Olivia</title>
-  <link rel="icon" href="assets/olivia-avatar.jpg" type="image/jpeg"><link rel="stylesheet" href="styles.css"><script src="script.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="把定位人脸和分类表情分成两步。打开图像、视频或摄像头后，可以在桌面界面里查看结果并导出记录。">
+  <meta name="theme-color" content="#f4f4f1">
+  <title>人脸检测与表情分析 · Olivia</title>
+  <link rel="icon" href="assets/olivia-avatar.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="styles.css?v=projects-261225">
+  <script src="script.js?v=projects-261225" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
-  <header class="site-header"><a class="site-logo" href="home.html"><span>O</span> Olivia</a><button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">菜单</button><nav id="site-menu" aria-label="主要导航"><a href="home.html">我的世界</a><a class="active" href="projects.html">项目作品</a><a href="about.html">关于我</a><a href="index.html">入口</a></nav></header>
+  <header class="site-header">
+    <a class="site-logo" href="home.html"><span>O</span> Olivia</a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">菜单</button>
+    <nav id="site-menu" aria-label="主要导航">
+      <a href="home.html">我的世界</a>
+      <a class="active" href="projects.html">项目作品</a>
+      <a href="about.html">关于我</a>
+      <a href="index.html">入口</a>
+    </nav>
+  </header>
+
   <main id="main">
-    <article class="project-page">
-      <header class="project-hero project-hero-image">
-        <div class="project-hero-photo"><img src="assets/emotion-detection.jpg" alt="人脸与情绪识别项目界面"></div>
-        <div class="page-width reveal">
-          <a class="back-link" href="projects.html">返回项目列表</a>
-          <p class="kicker">PROJECT 02 / COMPUTER VISION</p>
-          <h1>人脸与情绪识别</h1>
-          <p>围绕实时人脸定位与情绪分类展开的计算机视觉实验。</p>
+    <article class="case page-width">
+      <header class="case-head">
+        <div><a class="back-link" href="projects.html#emotion">← 全部项目</a>
+          <p class="kicker">04 / EXPRESSION ANALYSIS</p>
+          <h1>人脸检测与表情分析</h1>
+          <p>YOLO · OpenCV · Tkinter</p>
         </div>
+        <div class="cover faces"><img src="assets/emotion-detection.jpg" alt="六张不同面部表情的示例照片"></div>
       </header>
-      <div class="project-content page-width">
-        <aside class="project-meta reveal"><div><span>项目方向</span><b>计算机视觉</b></div><div><span>技术关键词</span><b>OpenCV · Deep Learning</b></div><div><span>内容</span><b>检测与分类</b></div></aside>
-        <section class="project-story reveal">
-          <p class="section-index">项目概述</p>
-          <h2>从图像中定位面部，并识别情绪信息。</h2>
-          <p>项目把人脸检测与情绪分类组合在同一个界面中，用于观察实时视觉输入经过模型处理后的结果。重点在于完整地连接输入、识别和结果呈现。</p>
-          <hr>
-          <div class="story-grid"><div><h3>实验重点</h3><p>人脸区域定位、情绪类别判断与结果可视化。</p></div><div><h3>下一步</h3><p>补充模型指标、运行演示与更完整的实验说明。</p></div></div>
+      <div class="case-body">
+        <aside><div class="figures"><div><b>2</b><span>组模型权重</span></div><div><b>0.25</b><span>默认检测阈值</span></div><div><b>CSV</b><span>历史记录导出</span></div></div><div class="sources"><a class="solid-button" href="https://github.com/medejavu-cmyk/face-detection-emotion" target="_blank" rel="noopener noreferrer">源码与运行说明 ↗</a><a class="src-link" href="https://github.com/medejavu-cmyk/face-detection-emotion/blob/main/face_detect_gui.py" target="_blank" rel="noopener noreferrer">桌面界面与检测逻辑 ↗</a></div></aside>
+        <section class="prose">
+          <h2>先找到脸，再看表情分类结果。</h2>
+          <p>一张多人照片中，如果结果表里只有一排标签，很难判断哪个标签对应谁。我在桌面工具中把人脸框、裁剪区域和分类结果放在同一个流程里，并保留坐标，方便回看每一次检测。</p>
+          <section class="lab"><h3>两种置信度，分别回答什么？</h3><dl><dt>检测分数</dt><dd>这个候选区域有多像一张脸？调整它会影响进入分类器的区域数量。</dd><dt>分类分数</dt><dd>在已裁剪的区域里，模型更倾向于哪种表情标签？</dd></dl><p class="note">封面为表情示例图。本站不会请求摄像头权限，也不会采集人脸。</p></section>
+          <h3>定位和分类各做什么？</h3><p>OpenCV 读取图像并转换颜色格式，YOLO 先给出人脸框。加载分类权重后，程序把框内区域交给表情分类器。检测阈值控制哪些候选框能进入后续处理，不能直接解释为情绪强弱。</p>
+          <h3>怎么回看结果？</h3><p>历史记录可导出序号、路径、表情标签、分类置信度、框坐标和时间。表情标签只描述外观，无法确定人的真实情绪。公开仓库不含权重。可选的外部模型接口可能发送图片，使用前应确认素材授权。</p>
         </section>
       </div>
-      <nav class="project-next page-width"><a href="project-yolo.html"><span>下一个项目</span><b>YOLO 目标检测实验</b></a></nav>
+      <nav class="project-next"><a href="project-fire.html"><span>下一个项目</span><b>火焰检测与多帧确认 →</b></a></nav>
     </article>
   </main>
-  <footer class="site-footer"><div><strong>OLIVIA</strong><span>AI · 视觉 · 运动文化</span></div><div><a href="projects.html">全部项目</a><a href="about.html">关于我</a></div><p>© <span data-year>2026</span> Huang Chenmin</p></footer>
+
+  <footer class="site-footer">
+    <div><strong>OLIVIA</strong><span>黄晨敏 · 人工智能与数字媒体</span></div>
+    <div><a href="home.html">主页</a><a href="about.html">关于</a><a href="https://github.com/medejavu-cmyk" target="_blank" rel="noreferrer">GitHub</a></div>
+    <p>© <span data-year>2026</span> Huang Chenmin</p>
+  </footer>
 </body>
 </html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="客户端怎样拿到自己的连接序号？沿着一条请求，跟踪父进程、匿名管道和子进程之间的数据传递。">
+  <meta name="theme-color" content="#f4f4f1">
+  <title>MQTT 风格多进程通信 · Olivia</title>
+  <link rel="icon" href="assets/olivia-avatar.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="styles.css?v=projects-261225">
+  <script src="script.js?v=projects-261225" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <a class="site-logo" href="home.html"><span>O</span> Olivia</a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">菜单</button>
+    <nav id="site-menu" aria-label="主要导航">
+      <a href="home.html">我的世界</a>
+      <a class="active" href="projects.html">项目作品</a>
+      <a href="about.html">关于我</a>
+      <a href="index.html">入口</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article class="case page-width">
+      <header class="case-head">
+        <div><a class="back-link" href="projects.html#mqtt">← 全部项目</a>
+          <p class="kicker">08 / PROCESS COMMUNICATION</p>
+          <h1>MQTT 风格多进程通信</h1>
+          <p>C · Linux Socket · fork</p>
+        </div>
+        <div class="cover mqtt"><svg viewBox="0 0 480 240" aria-hidden="true" focusable="false"><rect x="20" y="96" width="106" height="47" rx="5" fill="none" stroke="currentColor"/><text x="73" y="125" fill="currentColor" font-size="15" font-family="monospace" text-anchor="middle">CLIENT</text><rect x="188" y="24" width="106" height="47" rx="5" fill="none" stroke="currentColor"/><text x="241" y="53" fill="currentColor" font-size="15" font-family="monospace" text-anchor="middle">PARENT</text><rect x="354" y="96" width="106" height="47" rx="5" fill="none" stroke="currentColor"/><text x="407" y="125" fill="currentColor" font-size="15" font-family="monospace" text-anchor="middle">CHILD</text><path d="M73 96V48H188m-10-9 10 9-10 9 M294 48H407V96m-9-10 9 10 9-10 M407 143V195H73V143m-9 10 9-10 9 10" fill="none" stroke="currentColor" stroke-width="1"/><text x="240" y="183" fill="currentColor" font-size="13" font-family="monospace" text-anchor="middle">CONNACK / 01</text><text x="351" y="38" fill="currentColor" font-size="12" font-family="monospace" text-anchor="middle">pipe</text></svg></div>
+      </header>
+      <div class="case-body">
+        <aside><div class="figures"><div><b>TCP</b><span>本机通信</span></div><div><b>fork()</b><span>创建子进程</span></div><div><b>pipe()</b><span>进程间传序号</span></div></div><div class="sources"><a class="solid-button" href="https://github.com/medejavu-cmyk/mqtt-multiprocess-demo" target="_blank" rel="noopener noreferrer">源码与运行说明 ↗</a><a class="src-link" href="https://github.com/medejavu-cmyk/mqtt-multiprocess-demo/blob/main/mqtt_server.c" target="_blank" rel="noopener noreferrer">父子进程调度 ↗</a><a class="src-link" href="https://github.com/medejavu-cmyk/mqtt-multiprocess-demo/blob/main/mqtt_protocol.c" target="_blank" rel="noopener noreferrer">报文读写 ↗</a></div></aside>
+        <section class="prose">
+          <h2>两次连接，两个序号。</h2>
+          <p>服务器每接收一次连接就递增计数，创建匿名管道并派生子进程。父进程把这次的序号写进管道后继续监听，子进程读出序号，与对应的客户端完成通信。</p>
+          <section class="lab"><h3>模拟一次新连接</h3><div id="trace"><code>accept → pipe → fork → CONNECT → CONNACK</code><output id="ack" aria-live="polite">尚未连接</output><button id="connect">模拟连接</button> <button id="reset">重置</button></div><p class="note">连续点两次，观察客户端序号如何递增。这里只模拟消息顺序，浏览器不会发起网络连接。</p></section>
+          <h3>报文怎样往返？</h3><p>客户端把标识长度和标识内容写入 CONNECT 风格报文。子进程接收后，使用自定义的 CONNACK 风格报文返回序号。代码里的读写循环会继续处理一次调用未传完的字节。</p>
+          <h3>实验范围</h3><p>这是本机回环地址上的课程实验，展示连接和确认流程。没有实现主题订阅、消息发布或标准 MQTT 代理兼容。运行方式见仓库中的 Linux 编译说明。</p>
+        </section>
+      </div>
+      <nav class="project-next"><a href="project-yolo.html"><span>下一个项目</span><b>足球场上的三种角色 →</b></a></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div><strong>OLIVIA</strong><span>黄晨敏 · 人工智能与数字媒体</span></div>
+    <div><a href="home.html">主页</a><a href="about.html">关于</a><a href="https://github.com/medejavu-cmyk" target="_blank" rel="noreferrer">GitHub</a></div>
+    <p>© <span data-year>2026</span> Huang Chenmin</p>
+  </footer>
+</body>
+</html>

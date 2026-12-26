@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="从一张发黑的输入图，排查像素范围转换错误。再用 512 维特征，在固定的 12 个类别中做分类。">
+  <meta name="theme-color" content="#f4f4f1">
+  <title>FaceNet 人脸分类 · Olivia</title>
+  <link rel="icon" href="assets/olivia-avatar.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="styles.css?v=projects-261225">
+  <script src="script.js?v=projects-261225" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <a class="site-logo" href="home.html"><span>O</span> Olivia</a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">菜单</button>
+    <nav id="site-menu" aria-label="主要导航">
+      <a href="home.html">我的世界</a>
+      <a class="active" href="projects.html">项目作品</a>
+      <a href="about.html">关于我</a>
+      <a href="index.html">入口</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article class="case page-width">
+      <header class="case-head">
+        <div><a class="back-link" href="projects.html#facenet">← 全部项目</a>
+          <p class="kicker">06 / FACE EMBEDDINGS</p>
+          <h1>FaceNet 人脸分类</h1>
+          <p>PyTorch · FaceNet · SVM</p>
+        </div>
+        <div class="cover pixels"><svg viewBox="0 0 480 240" aria-hidden="true" focusable="false"><rect x="47" y="26" width="36" height="36" rx="2" fill="rgb(0,0,0)" stroke="none"/><rect x="47" y="65" width="36" height="36" rx="2" fill="rgb(21,21,21)" stroke="none"/><rect x="47" y="104" width="36" height="36" rx="2" fill="rgb(42,42,42)" stroke="none"/><rect x="47" y="143" width="36" height="36" rx="2" fill="rgb(64,64,64)" stroke="none"/><rect x="86" y="26" width="36" height="36" rx="2" fill="rgb(21,21,21)" stroke="none"/><rect x="86" y="65" width="36" height="36" rx="2" fill="rgb(42,42,42)" stroke="none"/><rect x="86" y="104" width="36" height="36" rx="2" fill="rgb(64,64,64)" stroke="none"/><rect x="86" y="143" width="36" height="36" rx="2" fill="rgb(85,85,85)" stroke="none"/><rect x="125" y="26" width="36" height="36" rx="2" fill="rgb(42,42,42)" stroke="none"/><rect x="125" y="65" width="36" height="36" rx="2" fill="rgb(64,64,64)" stroke="none"/><rect x="125" y="104" width="36" height="36" rx="2" fill="rgb(85,85,85)" stroke="none"/><rect x="125" y="143" width="36" height="36" rx="2" fill="rgb(106,106,106)" stroke="none"/><rect x="164" y="26" width="36" height="36" rx="2" fill="rgb(64,64,64)" stroke="none"/><rect x="164" y="65" width="36" height="36" rx="2" fill="rgb(85,85,85)" stroke="none"/><rect x="164" y="104" width="36" height="36" rx="2" fill="rgb(106,106,106)" stroke="none"/><rect x="164" y="143" width="36" height="36" rx="2" fill="rgb(128,128,128)" stroke="none"/><rect x="203" y="26" width="36" height="36" rx="2" fill="rgb(85,85,85)" stroke="none"/><rect x="203" y="65" width="36" height="36" rx="2" fill="rgb(106,106,106)" stroke="none"/><rect x="203" y="104" width="36" height="36" rx="2" fill="rgb(128,128,128)" stroke="none"/><rect x="203" y="143" width="36" height="36" rx="2" fill="rgb(149,149,149)" stroke="none"/><rect x="242" y="26" width="36" height="36" rx="2" fill="rgb(106,106,106)" stroke="none"/><rect x="242" y="65" width="36" height="36" rx="2" fill="rgb(128,128,128)" stroke="none"/><rect x="242" y="104" width="36" height="36" rx="2" fill="rgb(149,149,149)" stroke="none"/><rect x="242" y="143" width="36" height="36" rx="2" fill="rgb(170,170,170)" stroke="none"/><rect x="281" y="26" width="36" height="36" rx="2" fill="rgb(128,128,128)" stroke="none"/><rect x="281" y="65" width="36" height="36" rx="2" fill="rgb(149,149,149)" stroke="none"/><rect x="281" y="104" width="36" height="36" rx="2" fill="rgb(170,170,170)" stroke="none"/><rect x="281" y="143" width="36" height="36" rx="2" fill="rgb(191,191,191)" stroke="none"/><rect x="320" y="26" width="36" height="36" rx="2" fill="rgb(149,149,149)" stroke="none"/><rect x="320" y="65" width="36" height="36" rx="2" fill="rgb(170,170,170)" stroke="none"/><rect x="320" y="104" width="36" height="36" rx="2" fill="rgb(191,191,191)" stroke="none"/><rect x="320" y="143" width="36" height="36" rx="2" fill="rgb(212,212,212)" stroke="none"/><rect x="359" y="26" width="36" height="36" rx="2" fill="rgb(170,170,170)" stroke="none"/><rect x="359" y="65" width="36" height="36" rx="2" fill="rgb(191,191,191)" stroke="none"/><rect x="359" y="104" width="36" height="36" rx="2" fill="rgb(212,212,212)" stroke="none"/><rect x="359" y="143" width="36" height="36" rx="2" fill="rgb(234,234,234)" stroke="none"/><rect x="398" y="26" width="36" height="36" rx="2" fill="rgb(191,191,191)" stroke="none"/><rect x="398" y="65" width="36" height="36" rx="2" fill="rgb(212,212,212)" stroke="none"/><rect x="398" y="104" width="36" height="36" rx="2" fill="rgb(234,234,234)" stroke="none"/><rect x="398" y="143" width="36" height="36" rx="2" fill="rgb(255,255,255)" stroke="none"/><text x="68" y="207" fill="currentColor" font-size="14" font-family="monospace" text-anchor="middle">0</text><text x="240" y="207" fill="currentColor" font-size="13" font-family="monospace" text-anchor="middle">UINT8</text><text x="418" y="207" fill="currentColor" font-size="14" font-family="monospace" text-anchor="middle">255</text></svg></div>
+      </header>
+      <div class="case-body">
+        <aside><div class="figures"><div><b>1,560</b><span>张子集图像</span></div><div><b>12</b><span>个已知类别</span></div><div><b>512</b><span>维人脸特征</span></div></div><div class="sources"><a class="solid-button" href="https://github.com/medejavu-cmyk/facenet-face-recognition" target="_blank" rel="noopener noreferrer">源码与运行说明 ↗</a><a class="src-link" href="https://github.com/medejavu-cmyk/facenet-face-recognition/blob/main/train_face_lfw_facenet.py" target="_blank" rel="noopener noreferrer">数据处理与训练 ↗</a><a class="src-link" href="https://github.com/medejavu-cmyk/facenet-face-recognition/blob/main/web_face_app.py" target="_blank" rel="noopener noreferrer">本地展示页面 ↗</a></div></aside>
+        <section class="prose">
+          <h2>为什么原图正常，输入却接近全黑？</h2>
+          <p>调试时我发现，LFW 读取结果是 0 到 1 之间的浮点数。直接转成整数会让 0.8 和 0.2 都变成 0。先恢复亮度范围，再转成 8 位图像，才能保留这些差别。</p>
+          <section class="lab"><h3>试试像素范围转换</h3><label for="grey">浮点像素值 <output id="pix">0.80</output></label><input type="range" id="grey" min="0" max="100" value="80"><div class="swatches"><div>直接转整数 <b id="before">0</b></div><div>先乘 255 再转整数 <b id="after">204</b></div></div><p class="note">拖动滑块，比较两种处理方式。灰度值 0 对应黑色，255 对应白色。</p></section>
+          <h3>从像素到特征</h3><p>把矩形图像补成正方形并缩放到 160 × 160。用在 VGGFace2 上预训练的 InceptionResnetV1 提取特征，再进行 L2 归一化，得到每张图的 512 维向量。</p>
+          <h3>如何评估？</h3><p>按类别分层留出 20% 测试样本，在训练集上做五折交叉验证，选择 RBF 核 SVM 的参数。这里的任务是在已知类别中选一个，无法据此估计识别陌生人的能力。公开仓库只提供代码和说明，不含照片或特征向量。</p>
+        </section>
+      </div>
+      <nav class="project-next"><a href="project-study.html"><span>下一个项目</span><b>学伴 StudyBuddy →</b></a></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div><strong>OLIVIA</strong><span>黄晨敏 · 人工智能与数字媒体</span></div>
+    <div><a href="home.html">主页</a><a href="about.html">关于</a><a href="https://github.com/medejavu-cmyk" target="_blank" rel="noreferrer">GitHub</a></div>
+    <p>© <span data-year>2026</span> Huang Chenmin</p>
+  </footer>
+</body>
+</html>

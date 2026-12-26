@@ -1,29 +1,23 @@
-# Olivia · 个人网站
+# Olivia · 黄晨敏的个人网站
 
-黄晨敏（Olivia）的多页面个人网站，内容以中文为主，记录人工智能、计算机视觉、视觉兴趣与运动文化。
+[进入网站](https://medejavu-cmyk.github.io/huang-chenmin-portfolio/) · [查看项目](https://medejavu-cmyk.github.io/huang-chenmin-portfolio/projects.html)
 
-## 页面结构
+围绕体育影像、语言检索和计算机视觉的静态作品集。页面使用 HTML、CSS 和原生 JavaScript，直接打开 `index.html` 即可预览。推送到 main 由已有 Pages 工作流部署。
 
-- `index.html`：摄影背景入口页
-- `home.html`：我的世界
-- `projects.html`：项目作品目录
-- `about.html`：关于我
-- `project-*.html`：独立项目详情页
+## 项目索引
 
-## 后续接入真实项目
+- [足球场上的三种角色](project-yolo.html) · YOLO · OpenCV · Gradio
+- [喔图 AI 视频知识库智能体](project-ai-video.html) · 仓颉 · whisper.cpp · Python · [源码](https://github.com/medejavu-cmyk/woto-video-agent)
+- [手写数字与计算器](project-handwriting.html) · PyTorch · CNN · Gradio
+- [人脸检测与表情分析](project-emotion.html) · YOLO · OpenCV · Tkinter · [源码](https://github.com/medejavu-cmyk/face-detection-emotion)
+- [火焰检测与多帧确认](project-fire.html) · YOLO · OpenCV · Gradio
+- [FaceNet 人脸分类](project-facenet.html) · PyTorch · FaceNet · SVM · [源码](https://github.com/medejavu-cmyk/facenet-face-recognition)
+- [学伴 StudyBuddy](project-study.html) · 仓颉 · TF-IDF · JavaScript
+- [MQTT 风格多进程通信](project-mqtt.html) · C · Linux Socket · fork · [源码](https://github.com/medejavu-cmyk/mqtt-multiprocess-demo)
 
-- 项目详情页目前是作品说明，不会伪造模型运行结果
-- Python、模型或 API 项目需要单独部署后端，再把演示地址接入详情页
-- 纯前端交互可以直接放在 GitHub Pages
-- 窝图实践的作品图与直播二维码可放入 `assets/wotu/`，再替换“关于我”页面中的占位内容
+## 内容口径
 
-## 如何修改
-
-- 修改页面文字：打开对应的 `.html` 文件
-- 修改颜色、字号和排版：编辑 `styles.css`
-- 修改交互：编辑 `script.js`
-- 替换图片：将图片放入 `assets/` 并更新 HTML 或 CSS 中的文件名
-
-## 隐私
-
-公开版本不包含密码、API 密钥、手机号、微信号或其他私密凭据。
+- 足球页的数量由本地 Football Players Detection v9 标注文件逐行汇总，图形为示意。页面附数据集链接。
+- 手写数字页展示已有 CNN 权重在 MNIST 测试集的 CPU 推理复测，表格行是真值、列是预测。未发布权重或样本。
+- 字幕、连续帧、像素范围、通信示例在浏览器中运行。它们只演示局部逻辑，未连接模型服务、摄像头或真实网络套接字。
+- 主页和关于页保留个人摄影、头像、活动图片。修改项目时请同步更新目录、详情、项目间导航及此索引。

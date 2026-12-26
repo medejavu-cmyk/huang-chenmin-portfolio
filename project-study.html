@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="导入课程笔记，查找和问题最相关的原文。把同一段资料变成一道简答题，先回忆，再核对。">
+  <meta name="theme-color" content="#f4f4f1">
+  <title>学伴 StudyBuddy · Olivia</title>
+  <link rel="icon" href="assets/olivia-avatar.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="styles.css?v=projects-261225">
+  <script src="script.js?v=projects-261225" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <a class="site-logo" href="home.html"><span>O</span> Olivia</a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">菜单</button>
+    <nav id="site-menu" aria-label="主要导航">
+      <a href="home.html">我的世界</a>
+      <a class="active" href="projects.html">项目作品</a>
+      <a href="about.html">关于我</a>
+      <a href="index.html">入口</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article class="case page-width">
+      <header class="case-head">
+        <div><a class="back-link" href="projects.html#study">← 全部项目</a>
+          <p class="kicker">07 / STUDY ASSISTANT</p>
+          <h1>学伴 StudyBuddy</h1>
+          <p>仓颉 · TF-IDF · JavaScript</p>
+        </div>
+        <div class="cover study"><svg viewBox="0 0 480 240" aria-hidden="true" focusable="false"><rect x="75" y="68" width="133" height="148" rx="5" fill="#edece0" stroke="#536549"/><path d="M90 91h55" fill="none" stroke="#485f45" stroke-width="5"/><path d="M90 117h75" fill="none" stroke="#91a381" stroke-width="2"/><path d="M90 134h98" fill="none" stroke="#91a381" stroke-width="2"/><path d="M90 151h75" fill="none" stroke="#91a381" stroke-width="2"/><path d="M90 168h98" fill="none" stroke="#91a381" stroke-width="2"/><path d="M90 185h75" fill="none" stroke="#91a381" stroke-width="2"/><rect x="171" y="48" width="133" height="148" rx="5" fill="#edece0" stroke="#536549"/><path d="M186 71h55" fill="none" stroke="#485f45" stroke-width="5"/><path d="M186 97h75" fill="none" stroke="#91a381" stroke-width="2"/><path d="M186 114h98" fill="none" stroke="#91a381" stroke-width="2"/><path d="M186 131h75" fill="none" stroke="#91a381" stroke-width="2"/><path d="M186 148h98" fill="none" stroke="#91a381" stroke-width="2"/><path d="M186 165h75" fill="none" stroke="#91a381" stroke-width="2"/><rect x="267" y="28" width="133" height="148" rx="5" fill="#edece0" stroke="#536549"/><path d="M282 51h55" fill="none" stroke="#485f45" stroke-width="5"/><path d="M282 77h75" fill="none" stroke="#91a381" stroke-width="2"/><path d="M282 94h98" fill="none" stroke="#91a381" stroke-width="2"/><path d="M282 111h75" fill="none" stroke="#91a381" stroke-width="2"/><path d="M282 128h98" fill="none" stroke="#91a381" stroke-width="2"/><path d="M282 145h75" fill="none" stroke="#91a381" stroke-width="2"/><rect x="279" y="104" width="96" height="13" rx="0" fill="#c4dc6b" stroke="none"/><path d="M283 110h85" fill="none" stroke="#45563c" stroke-width="2"/></svg></div>
+      </header>
+      <div class="case-body">
+        <aside><div class="figures"><div><b>TXT / MD</b><span>输入格式</span></div><div><b>Top 5</b><span>问答检索上限</span></div><div><b>Top 1</b><span>练习参考片段</span></div></div><div class="sources"></div></aside>
+        <section class="prose">
+          <h2>答案来自哪一段笔记？</h2>
+          <p>复习课程时，我希望先看到出处，再决定要不要看生成的回答。仓颉命令行版本读取 TXT 和 Markdown 文件，按段落组织内容。浏览器版本也能在本地建立索引，展示命中的笔记。</p>
+          <section class="lab"><h3>试答一道课程练习</h3><p>一条 TCP 连接里的两个字节流片段，接收方怎样判断它们的先后顺序？</p><details><summary>查看参考答案</summary><p>TCP 给字节编号。接收方用序列号确定每段数据在字节流中的起始位置，按顺序把数据交给应用程序。</p></details><p class="note">这是为本页编写的练习示例，展示先作答、再核对的学习方式。</p></section>
+          <h3>什么决定排序？</h3><p>先统计每一段里的词频。一个词如果在所有段落里都很常见，它对区分主题的帮助就小。程序用 TF-IDF 给词加权，再按问题向量与段落向量的余弦相似度排序。</p>
+          <h3>断网时能用吗？</h3><p>离线模式显示原文、来源和相似度。练习模式从最相关的一段提取参考答案。仓颉版也支持可选的千问接口，启用后会把问题和选中的片段发送给外部服务。</p>
+        </section>
+      </div>
+      <nav class="project-next"><a href="project-mqtt.html"><span>下一个项目</span><b>MQTT 风格多进程通信 →</b></a></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div><strong>OLIVIA</strong><span>黄晨敏 · 人工智能与数字媒体</span></div>
+    <div><a href="home.html">主页</a><a href="about.html">关于</a><a href="https://github.com/medejavu-cmyk" target="_blank" rel="noreferrer">GitHub</a></div>
+    <p>© <span data-year>2026</span> Huang Chenmin</p>
+  </footer>
+</body>
+</html>
